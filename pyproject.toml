@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "geotrace"
+version = "1.0.0"
+description = "Run a traceroute and map the geographical location of each hop on a world map"
+authors = [{ name = "Yassin Waleed Metwaly" }]
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.8"
+dependencies = ["scapy>=2.5", "requests>=2.28", "folium>=0.14", "flask>=2.2"]
+
+[project.optional-dependencies]
+dev = ["pytest"]
+
+[project.scripts]
+geotrace = "geotrace.cli:main"
+
+[tool.setuptools]
+packages = ["geotrace"]
+
+[project.urls]
+Repository = "https://github.com/yassinelnagar/geotrace-traceroute-mapper"

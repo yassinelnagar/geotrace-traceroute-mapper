@@ -1,0 +1,32 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.venv/
+venv/
+env/
+
+# Test / tooling caches
+.pytest_cache/
+.coverage
+htmlcov/
+
+# GeoTrace runtime caches and outputs
+.geoip_cache.json
+submarine_cables.geojson
+web_maps/
+geotrace_map.html
+demo_world_routes.html
+demo_routes.json
+*_routes.json
+
+# Editors / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Local secrets (API keys go in environment variables, never in the repo)
+.env
