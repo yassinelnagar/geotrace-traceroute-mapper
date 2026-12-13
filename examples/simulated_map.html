@@ -1,0 +1,1232 @@
+<!DOCTYPE html>
+<html>
+<head>
+    
+    <meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+    <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/css/bootstrap.min.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.2.0/css/all.min.css"/>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/python-visualization/folium/folium/templates/leaflet.awesome.rotate.min.css"/>
+    
+            <meta name="viewport" content="width=device-width,
+                initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+            <style>
+                #map_dd7758c8885541972a5a889faebde1e9 {
+                    position: relative;
+                    width: 100.0vw;
+                    height: 100.0vh;
+
+                    left: 0.0%;
+                    top: 0.0%;
+                }
+                .leaflet-container { font-size: 1rem; }
+            </style>
+
+            <style>html, body {
+                width: 100%;
+                height: 100%;
+                margin: 0;
+                padding: 0;
+            }
+            </style>
+
+            <style>/*
+ * Glyphicons Halflings -- the icon font used by folium's default Awesome Markers
+ * (Icon(prefix="glyphicon")). Extracted from Bootstrap 3's glyphicon rules only.
+ *
+ * folium previously loaded netdna's bootstrap-glyphicons.css, which despite its
+ * name ships a full Bootstrap-3 base stylesheet (normalize reset + global `body`
+ * rules) that leaked onto the host page (GH-1820). This file provides just the
+ * @font-face and .glyphicon/.glyphicon-* rules needed for the markers, with no
+ * page-wide side effects. Font files are served from jsDelivr.
+ */
+@font-face{font-family:'Glyphicons Halflings';src:url('https://cdn.jsdelivr.net/npm/bootstrap@3.3.7/fonts/glyphicons-halflings-regular.eot');src:url('https://cdn.jsdelivr.net/npm/bootstrap@3.3.7/fonts/glyphicons-halflings-regular.eot?#iefix') format('embedded-opentype'),url('https://cdn.jsdelivr.net/npm/bootstrap@3.3.7/fonts/glyphicons-halflings-regular.woff') format('woff'),url('https://cdn.jsdelivr.net/npm/bootstrap@3.3.7/fonts/glyphicons-halflings-regular.ttf') format('truetype'),url('https://cdn.jsdelivr.net/npm/bootstrap@3.3.7/fonts/glyphicons-halflings-regular.svg#glyphicons-halflingsregular') format('svg');}.glyphicon{position:relative;top:1px;display:inline-block;font-family:'Glyphicons Halflings';font-style:normal;font-weight:normal;line-height:1;-webkit-font-smoothing:antialiased;}
+.glyphicon-asterisk:before{content:"\2a";}
+.glyphicon-plus:before{content:"\2b";}
+.glyphicon-euro:before{content:"\20ac";}
+.glyphicon-minus:before{content:"\2212";}
+.glyphicon-cloud:before{content:"\2601";}
+.glyphicon-envelope:before{content:"\2709";}
+.glyphicon-pencil:before{content:"\270f";}
+.glyphicon-glass:before{content:"\e001";}
+.glyphicon-music:before{content:"\e002";}
+.glyphicon-search:before{content:"\e003";}
+.glyphicon-heart:before{content:"\e005";}
+.glyphicon-star:before{content:"\e006";}
+.glyphicon-star-empty:before{content:"\e007";}
+.glyphicon-user:before{content:"\e008";}
+.glyphicon-film:before{content:"\e009";}
+.glyphicon-th-large:before{content:"\e010";}
+.glyphicon-th:before{content:"\e011";}
+.glyphicon-th-list:before{content:"\e012";}
+.glyphicon-ok:before{content:"\e013";}
+.glyphicon-remove:before{content:"\e014";}
+.glyphicon-zoom-in:before{content:"\e015";}
+.glyphicon-zoom-out:before{content:"\e016";}
+.glyphicon-off:before{content:"\e017";}
+.glyphicon-signal:before{content:"\e018";}
+.glyphicon-cog:before{content:"\e019";}
+.glyphicon-trash:before{content:"\e020";}
+.glyphicon-home:before{content:"\e021";}
+.glyphicon-file:before{content:"\e022";}
+.glyphicon-time:before{content:"\e023";}
+.glyphicon-road:before{content:"\e024";}
+.glyphicon-download-alt:before{content:"\e025";}
+.glyphicon-download:before{content:"\e026";}
+.glyphicon-upload:before{content:"\e027";}
+.glyphicon-inbox:before{content:"\e028";}
+.glyphicon-play-circle:before{content:"\e029";}
+.glyphicon-repeat:before{content:"\e030";}
+.glyphicon-refresh:before{content:"\e031";}
+.glyphicon-list-alt:before{content:"\e032";}
+.glyphicon-flag:before{content:"\e034";}
+.glyphicon-headphones:before{content:"\e035";}
+.glyphicon-volume-off:before{content:"\e036";}
+.glyphicon-volume-down:before{content:"\e037";}
+.glyphicon-volume-up:before{content:"\e038";}
+.glyphicon-qrcode:before{content:"\e039";}
+.glyphicon-barcode:before{content:"\e040";}
+.glyphicon-tag:before{content:"\e041";}
+.glyphicon-tags:before{content:"\e042";}
+.glyphicon-book:before{content:"\e043";}
+.glyphicon-print:before{content:"\e045";}
+.glyphicon-font:before{content:"\e047";}
+.glyphicon-bold:before{content:"\e048";}
+.glyphicon-italic:before{content:"\e049";}
+.glyphicon-text-height:before{content:"\e050";}
+.glyphicon-text-width:before{content:"\e051";}
+.glyphicon-align-left:before{content:"\e052";}
+.glyphicon-align-center:before{content:"\e053";}
+.glyphicon-align-right:before{content:"\e054";}
+.glyphicon-align-justify:before{content:"\e055";}
+.glyphicon-list:before{content:"\e056";}
+.glyphicon-indent-left:before{content:"\e057";}
+.glyphicon-indent-right:before{content:"\e058";}
+.glyphicon-facetime-video:before{content:"\e059";}
+.glyphicon-picture:before{content:"\e060";}
+.glyphicon-map-marker:before{content:"\e062";}
+.glyphicon-adjust:before{content:"\e063";}
+.glyphicon-tint:before{content:"\e064";}
+.glyphicon-edit:before{content:"\e065";}
+.glyphicon-share:before{content:"\e066";}
+.glyphicon-check:before{content:"\e067";}
+.glyphicon-move:before{content:"\e068";}
+.glyphicon-step-backward:before{content:"\e069";}
+.glyphicon-fast-backward:before{content:"\e070";}
+.glyphicon-backward:before{content:"\e071";}
+.glyphicon-play:before{content:"\e072";}
+.glyphicon-pause:before{content:"\e073";}
+.glyphicon-stop:before{content:"\e074";}
+.glyphicon-forward:before{content:"\e075";}
+.glyphicon-fast-forward:before{content:"\e076";}
+.glyphicon-step-forward:before{content:"\e077";}
+.glyphicon-eject:before{content:"\e078";}
+.glyphicon-chevron-left:before{content:"\e079";}
+.glyphicon-chevron-right:before{content:"\e080";}
+.glyphicon-plus-sign:before{content:"\e081";}
+.glyphicon-minus-sign:before{content:"\e082";}
+.glyphicon-remove-sign:before{content:"\e083";}
+.glyphicon-ok-sign:before{content:"\e084";}
+.glyphicon-question-sign:before{content:"\e085";}
+.glyphicon-info-sign:before{content:"\e086";}
+.glyphicon-screenshot:before{content:"\e087";}
+.glyphicon-remove-circle:before{content:"\e088";}
+.glyphicon-ok-circle:before{content:"\e089";}
+.glyphicon-ban-circle:before{content:"\e090";}
+.glyphicon-arrow-left:before{content:"\e091";}
+.glyphicon-arrow-right:before{content:"\e092";}
+.glyphicon-arrow-up:before{content:"\e093";}
+.glyphicon-arrow-down:before{content:"\e094";}
+.glyphicon-share-alt:before{content:"\e095";}
+.glyphicon-resize-full:before{content:"\e096";}
+.glyphicon-resize-small:before{content:"\e097";}
+.glyphicon-exclamation-sign:before{content:"\e101";}
+.glyphicon-gift:before{content:"\e102";}
+.glyphicon-leaf:before{content:"\e103";}
+.glyphicon-eye-open:before{content:"\e105";}
+.glyphicon-eye-close:before{content:"\e106";}
+.glyphicon-warning-sign:before{content:"\e107";}
+.glyphicon-plane:before{content:"\e108";}
+.glyphicon-random:before{content:"\e110";}
+.glyphicon-comment:before{content:"\e111";}
+.glyphicon-magnet:before{content:"\e112";}
+.glyphicon-chevron-up:before{content:"\e113";}
+.glyphicon-chevron-down:before{content:"\e114";}
+.glyphicon-retweet:before{content:"\e115";}
+.glyphicon-shopping-cart:before{content:"\e116";}
+.glyphicon-folder-close:before{content:"\e117";}
+.glyphicon-folder-open:before{content:"\e118";}
+.glyphicon-resize-vertical:before{content:"\e119";}
+.glyphicon-resize-horizontal:before{content:"\e120";}
+.glyphicon-hdd:before{content:"\e121";}
+.glyphicon-bullhorn:before{content:"\e122";}
+.glyphicon-certificate:before{content:"\e124";}
+.glyphicon-thumbs-up:before{content:"\e125";}
+.glyphicon-thumbs-down:before{content:"\e126";}
+.glyphicon-hand-right:before{content:"\e127";}
+.glyphicon-hand-left:before{content:"\e128";}
+.glyphicon-hand-up:before{content:"\e129";}
+.glyphicon-hand-down:before{content:"\e130";}
+.glyphicon-circle-arrow-right:before{content:"\e131";}
+.glyphicon-circle-arrow-left:before{content:"\e132";}
+.glyphicon-circle-arrow-up:before{content:"\e133";}
+.glyphicon-circle-arrow-down:before{content:"\e134";}
+.glyphicon-globe:before{content:"\e135";}
+.glyphicon-tasks:before{content:"\e137";}
+.glyphicon-filter:before{content:"\e138";}
+.glyphicon-fullscreen:before{content:"\e140";}
+.glyphicon-dashboard:before{content:"\e141";}
+.glyphicon-heart-empty:before{content:"\e143";}
+.glyphicon-link:before{content:"\e144";}
+.glyphicon-phone:before{content:"\e145";}
+.glyphicon-usd:before{content:"\e148";}
+.glyphicon-gbp:before{content:"\e149";}
+.glyphicon-sort:before{content:"\e150";}
+.glyphicon-sort-by-alphabet:before{content:"\e151";}
+.glyphicon-sort-by-alphabet-alt:before{content:"\e152";}
+.glyphicon-sort-by-order:before{content:"\e153";}
+.glyphicon-sort-by-order-alt:before{content:"\e154";}
+.glyphicon-sort-by-attributes:before{content:"\e155";}
+.glyphicon-sort-by-attributes-alt:before{content:"\e156";}
+.glyphicon-unchecked:before{content:"\e157";}
+.glyphicon-expand:before{content:"\e158";}
+.glyphicon-collapse-down:before{content:"\e159";}
+.glyphicon-collapse-up:before{content:"\e160";}
+.glyphicon-log-in:before{content:"\e161";}
+.glyphicon-flash:before{content:"\e162";}
+.glyphicon-log-out:before{content:"\e163";}
+.glyphicon-new-window:before{content:"\e164";}
+.glyphicon-record:before{content:"\e165";}
+.glyphicon-save:before{content:"\e166";}
+.glyphicon-open:before{content:"\e167";}
+.glyphicon-saved:before{content:"\e168";}
+.glyphicon-import:before{content:"\e169";}
+.glyphicon-export:before{content:"\e170";}
+.glyphicon-send:before{content:"\e171";}
+.glyphicon-floppy-disk:before{content:"\e172";}
+.glyphicon-floppy-saved:before{content:"\e173";}
+.glyphicon-floppy-remove:before{content:"\e174";}
+.glyphicon-floppy-save:before{content:"\e175";}
+.glyphicon-floppy-open:before{content:"\e176";}
+.glyphicon-credit-card:before{content:"\e177";}
+.glyphicon-transfer:before{content:"\e178";}
+.glyphicon-cutlery:before{content:"\e179";}
+.glyphicon-header:before{content:"\e180";}
+.glyphicon-compressed:before{content:"\e181";}
+.glyphicon-earphone:before{content:"\e182";}
+.glyphicon-phone-alt:before{content:"\e183";}
+.glyphicon-tower:before{content:"\e184";}
+.glyphicon-stats:before{content:"\e185";}
+.glyphicon-sd-video:before{content:"\e186";}
+.glyphicon-hd-video:before{content:"\e187";}
+.glyphicon-subtitles:before{content:"\e188";}
+.glyphicon-sound-stereo:before{content:"\e189";}
+.glyphicon-sound-dolby:before{content:"\e190";}
+.glyphicon-sound-5-1:before{content:"\e191";}
+.glyphicon-sound-6-1:before{content:"\e192";}
+.glyphicon-sound-7-1:before{content:"\e193";}
+.glyphicon-copyright-mark:before{content:"\e194";}
+.glyphicon-registration-mark:before{content:"\e195";}
+.glyphicon-cloud-download:before{content:"\e197";}
+.glyphicon-cloud-upload:before{content:"\e198";}
+.glyphicon-tree-conifer:before{content:"\e199";}
+.glyphicon-tree-deciduous:before{content:"\e200";}
+.glyphicon-briefcase:before{content:"\1f4bc";}
+.glyphicon-calendar:before{content:"\1f4c5";}
+.glyphicon-pushpin:before{content:"\1f4cc";}
+.glyphicon-paperclip:before{content:"\1f4ce";}
+.glyphicon-camera:before{content:"\1f4f7";}
+.glyphicon-lock:before{content:"\1f512";}
+.glyphicon-bell:before{content:"\1f514";}
+.glyphicon-bookmark:before{content:"\1f516";}
+.glyphicon-fire:before{content:"\1f525";}
+.glyphicon-wrench:before{content:"\1f527";}
+</style>
+
+            <script>
+                L_NO_TOUCH = false;
+                L_DISABLE_3D = false;
+            </script>
+
+        
+    <script src="https://cdn.jsdelivr.net/npm/leaflet.fullscreen@3.0.0/Control.FullScreen.min.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet.fullscreen@3.0.0/Control.FullScreen.css"/>
+    
+                    <style>
+                        .foliumtooltip {
+                            
+                        }
+                       .foliumtooltip table{
+                            margin: auto;
+                        }
+                        .foliumtooltip tr{
+                            text-align: left;
+                        }
+                        .foliumtooltip th{
+                            padding: 2px; padding-right: 8px;
+                        }
+                    </style>
+            
+    
+            
+        
+    
+            
+        
+    
+            
+        
+</head>
+<body>
+<div style="position:fixed;top:12px;left:60px;z-index:10000;background:#fff3cd;color:#5c4400;border:1px solid #e0c36a;border-radius:6px;padding:6px 10px;font:13px sans-serif"><b>Simulated data</b> - example output generated from made-up hops, not a real trace.</div>
+    
+    
+    <div style="position:fixed;z-index:9999;background:#fff;border-radius:8px;box-shadow:0 0 8px rgba(0,0,0,.3);font:12px sans-serif;color:#222;bottom:20px;left:20px;padding:10px 12px;max-width:300px;max-height:55vh;overflow:auto">
+      <b style="font-size:14px">GeoTrace</b><br><div style='margin-bottom:7px'><span style='display:inline-block;width:14px;height:4px;background:#257de0;vertical-align:middle;border-radius:2px'></span> <b>www.bbc.co.uk</b><br><small>7 hops: 4 mapped, 2 hidden<br>EG &rarr; FR &rarr; GB<br>Networks: TE Data &rarr; Telecom Italia Sparkle &rarr; NTT &rarr; BBC<br>&#9888; impossible Geo-IP: hop 5<br>Placed by router name: hop 4, 6<br>Unstable hops: 4</small></div><div style='margin-bottom:7px'><span style='display:inline-block;width:14px;height:4px;background:#f47230;vertical-align:middle;border-radius:2px'></span> <b>www.u-tokyo.ac.jp</b><br><small>8 hops: 5 mapped, 3 hidden<br>EG &rarr; FR &rarr; SG &rarr; JP<br>Networks: TE Data &rarr; NTT &rarr; University of Tokyo<br>Biggest jump: hop 5&rarr;6 +74 ms<br>Placed by router name: hop 5</small></div>
+      <div style="border-top:1px solid #eee;margin-top:4px;padding-top:4px"><small>
+      Marker fill = latency: <span style="color:#1f9d3a">&#9679;</span> &lt;50 ms
+      <span style="color:#e08a00">&#9679;</span> 50-150
+      <span style="color:#d33a2c">&#9679;</span> &gt;150<br>
+      Ring = route colour &middot; dashed outline = low confidence<br>
+      &#8902; = placed using the router's name &middot;
+      <span style="background:#bdbdbd;border:1px dashed #555;border-radius:8px;padding:0 3px">!</span>
+      = Geo-IP location impossible for its RTT<br>
+      <span style="color:#9a9a9a">&middot;&middot;&middot;&middot;</span> grey dotted = hidden hops, real path unknown
+      </small></div>
+    </div>
+    <details open style="position:fixed;z-index:9999;background:#fff;border-radius:8px;box-shadow:0 0 8px rgba(0,0,0,.3);font:12px sans-serif;color:#222;bottom:20px;right:20px;padding:8px 10px">
+      <summary style="cursor:pointer"><b>Round-trip time per hop</b>
+        <small>(big jumps &asymp; ocean crossings)</small></summary><svg width="360" height="196" role="img" aria-label="Round-trip time per hop" style="font:10px sans-serif"><line x1="40" x2="348" y1="168.0" y2="168.0" stroke="#e6e6e6"/><text x="35" y="171.0" text-anchor="end" fill="#6b6b6b">0</text><line x1="40" x2="348" y1="131.0" y2="131.0" stroke="#e6e6e6"/><text x="35" y="134.0" text-anchor="end" fill="#6b6b6b">50</text><line x1="40" x2="348" y1="94.0" y2="94.0" stroke="#e6e6e6"/><text x="35" y="97.0" text-anchor="end" fill="#6b6b6b">100</text><line x1="40" x2="348" y1="57.0" y2="57.0" stroke="#e6e6e6"/><text x="35" y="60.0" text-anchor="end" fill="#6b6b6b">150</text><line x1="40" x2="348" y1="20.0" y2="20.0" stroke="#e6e6e6"/><text x="35" y="23.0" text-anchor="end" fill="#6b6b6b">200</text><text x="40.0" y="184" text-anchor="middle" fill="#6b6b6b">1</text><text x="84.0" y="184" text-anchor="middle" fill="#6b6b6b">2</text><text x="128.0" y="184" text-anchor="middle" fill="#6b6b6b">3</text><text x="172.0" y="184" text-anchor="middle" fill="#6b6b6b">4</text><text x="216.0" y="184" text-anchor="middle" fill="#6b6b6b">5</text><text x="260.0" y="184" text-anchor="middle" fill="#6b6b6b">6</text><text x="304.0" y="184" text-anchor="middle" fill="#6b6b6b">7</text><text x="348.0" y="184" text-anchor="middle" fill="#6b6b6b">8</text><text x="194.0" y="195" text-anchor="middle" fill="#6b6b6b">hop number</text><text x="35" y="9" text-anchor="end" fill="#6b6b6b">ms</text><path d="M40.0,167.1 L128.0,160.7 L172.0,135.4 L216.0,122.9 L260.0,120.6 L304.0,114.5" fill="none" stroke="#257de0" stroke-width="2" stroke-linejoin="round"/><circle cx="40.0" cy="167.1" r="4" fill="#257de0" stroke="#fff" stroke-width="2"><title>www.bbc.co.uk - hop 1: 1.2 ms</title></circle><circle cx="128.0" cy="160.7" r="4" fill="#257de0" stroke="#fff" stroke-width="2"><title>www.bbc.co.uk - hop 3: 9.8 ms</title></circle><circle cx="172.0" cy="135.4" r="4" fill="#257de0" stroke="#fff" stroke-width="2"><title>www.bbc.co.uk - hop 4: 44.0 ms</title></circle><circle cx="216.0" cy="122.9" r="4" fill="#257de0" stroke="#fff" stroke-width="2"><title>www.bbc.co.uk - hop 5: 61.0 ms</title></circle><circle cx="260.0" cy="120.6" r="4" fill="#257de0" stroke="#fff" stroke-width="2"><title>www.bbc.co.uk - hop 6: 64.0 ms</title></circle><circle cx="304.0" cy="114.5" r="4" fill="#257de0" stroke="#fff" stroke-width="2"><title>www.bbc.co.uk - hop 7: 72.3 ms</title></circle><path d="M40.0,167.2 L84.0,160.5 L216.0,132.5 L260.0,77.7 L304.0,41.5 L348.0,40.0" fill="none" stroke="#f47230" stroke-width="2" stroke-linejoin="round"/><circle cx="40.0" cy="167.2" r="4" fill="#f47230" stroke="#fff" stroke-width="2"><title>www.u-tokyo.ac.jp - hop 1: 1.1 ms</title></circle><circle cx="84.0" cy="160.5" r="4" fill="#f47230" stroke="#fff" stroke-width="2"><title>www.u-tokyo.ac.jp - hop 2: 10.1 ms</title></circle><circle cx="216.0" cy="132.5" r="4" fill="#f47230" stroke="#fff" stroke-width="2"><title>www.u-tokyo.ac.jp - hop 5: 48.0 ms</title></circle><circle cx="260.0" cy="77.7" r="4" fill="#f47230" stroke="#fff" stroke-width="2"><title>www.u-tokyo.ac.jp - hop 6: 122.0 ms</title></circle><circle cx="304.0" cy="41.5" r="4" fill="#f47230" stroke="#fff" stroke-width="2"><title>www.u-tokyo.ac.jp - hop 7: 171.0 ms</title></circle><circle cx="348.0" cy="40.0" r="4" fill="#f47230" stroke="#fff" stroke-width="2"><title>www.u-tokyo.ac.jp - hop 8: 173.0 ms</title></circle><text x="266.0" y="80.7" fill="#333">+74</text></svg>
+    </details>
+    
+            <div class="folium-map" id="map_dd7758c8885541972a5a889faebde1e9" ></div>
+        
+</body>
+<script>
+    
+    
+            var map_dd7758c8885541972a5a889faebde1e9 = L.map(
+                "map_dd7758c8885541972a5a889faebde1e9",
+                {
+                    center: [25.0, 10.0],
+                    crs: L.CRS.EPSG3857,
+                    ...{
+  "zoom": 2,
+  "zoomControl": true,
+  "preferCanvas": false,
+  "worldCopyJump": true,
+}
+
+                }
+            );
+
+            
+
+        
+    
+            var tile_layer_ef70099c138f3c9ab92444f0358720a1 = L.tileLayer(
+                "https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}",
+                {
+  "minZoom": 0,
+  "maxZoom": 18,
+  "maxNativeZoom": 18,
+  "noWrap": false,
+  "attribution": "Tiles \u0026copy; Esri",
+  "subdomains": "abc",
+  "detectRetina": false,
+  "tms": false,
+  "opacity": 1,
+}
+
+            );
+        
+    
+            tile_layer_ef70099c138f3c9ab92444f0358720a1.addTo(map_dd7758c8885541972a5a889faebde1e9);
+        
+    
+            var tile_layer_aa6adb6acd354ab65a91a69c20eed7ac = L.tileLayer(
+                "https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}",
+                {
+  "minZoom": 0,
+  "maxZoom": 18,
+  "maxNativeZoom": 18,
+  "noWrap": false,
+  "attribution": "Tiles \u0026copy; Esri",
+  "subdomains": "abc",
+  "detectRetina": false,
+  "tms": false,
+  "opacity": 1,
+}
+
+            );
+        
+    
+            var tile_layer_a374843aa816d39486bf3a46985b9c0c = L.tileLayer(
+                "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}",
+                {
+  "minZoom": 0,
+  "maxZoom": 18,
+  "maxNativeZoom": 18,
+  "noWrap": false,
+  "attribution": "Tiles \u0026copy; Esri",
+  "subdomains": "abc",
+  "detectRetina": false,
+  "tms": false,
+  "opacity": 1,
+}
+
+            );
+        
+    
+            L.control.fullscreen(
+                {
+  "position": "topleft",
+  "title": "Full Screen",
+  "titleCancel": "Exit Full Screen",
+  "forceSeparateButton": false,
+}
+            ).addTo(map_dd7758c8885541972a5a889faebde1e9);
+        
+    
+        function geo_json_72dc3c082002e9f4bc8c39e130a382ea_styler(feature) {
+            switch(feature.properties.name) {
+                case "APCN-2 (sample)": 
+                    return {"color": "#e34a33", "opacity": 0.55, "weight": 1.3};
+                default:
+                    return {"color": "#2b8cbe", "opacity": 0.55, "weight": 1.3};
+            }
+        }
+        function geo_json_72dc3c082002e9f4bc8c39e130a382ea_highlighter(feature) {
+            switch(feature.properties.name) {
+                default:
+                    return {"opacity": 1, "weight": 4};
+            }
+        }
+
+        function geo_json_72dc3c082002e9f4bc8c39e130a382ea_onEachFeature(feature, layer) {
+            (function propagate(parent){
+                if (typeof parent.eachLayer !== "function") {return;}
+                parent.eachLayer(function (child) {
+                    if (child.feature === undefined) { child.feature = feature; }
+                    propagate(child);
+                })
+            })(layer)
+
+            layer.on({
+                mouseout: function(e) {
+                    if(typeof e.target.setStyle === "function"){
+                            geo_json_72dc3c082002e9f4bc8c39e130a382ea.resetStyle(e.target);
+                    }
+                },
+                mouseover: function(e) {
+                    if(typeof e.target.setStyle === "function"){
+                        const highlightStyle = geo_json_72dc3c082002e9f4bc8c39e130a382ea_highlighter(e.target.feature)
+                        e.target.setStyle(highlightStyle);
+                    }
+                },
+            });
+        };
+        var geo_json_72dc3c082002e9f4bc8c39e130a382ea = L.geoJson(null, {
+                onEachFeature: geo_json_72dc3c082002e9f4bc8c39e130a382ea_onEachFeature,
+            
+                style: geo_json_72dc3c082002e9f4bc8c39e130a382ea_styler,
+            ...{
+}
+        });
+
+        function geo_json_72dc3c082002e9f4bc8c39e130a382ea_add (data) {
+            geo_json_72dc3c082002e9f4bc8c39e130a382ea
+                .addData(data);
+        }
+            geo_json_72dc3c082002e9f4bc8c39e130a382ea_add({"features": [{"geometry": {"coordinates": [[5.37, 43.3], [12, 37.5], [29.9, 31.4], [32.5, 29.9], [43, 12.5], [60, 15], [80, 6], [95, 5], [103.8, 1.3]], "type": "LineString"}, "properties": {"color": "#2b8cbe", "name": "SEA-ME-WE 5 (sample)"}, "type": "Feature"}, {"geometry": {"coordinates": [[103.8, 1.3], [114, 20], [122, 25], [139.7, 35]], "type": "LineString"}, "properties": {"color": "#e34a33", "name": "APCN-2 (sample)"}, "type": "Feature"}], "type": "FeatureCollection"});
+
+        
+    
+    geo_json_72dc3c082002e9f4bc8c39e130a382ea.bindTooltip(
+    function(layer){
+    let div = L.DomUtil.create('div');
+    
+    let handleObject = feature => {
+        if (feature === null) {
+            return '';
+        } else if (typeof(feature)=='object') {
+            return JSON.stringify(feature);
+        } else {
+            return feature;
+        }
+    }
+    let fields = ["name"];
+    let aliases = ["name"];
+    let table = '<table>' +
+        String(
+        fields.map(
+        (v,i)=>
+        `<tr>
+            <td>${handleObject(layer.feature.properties[v])}</td>
+        </tr>`).join(''))
+    +'</table>';
+    div.innerHTML=table;
+    
+    return div
+    }
+    ,{
+  "sticky": true,
+  "className": "foliumtooltip",
+});
+                     
+    
+            geo_json_72dc3c082002e9f4bc8c39e130a382ea.addTo(map_dd7758c8885541972a5a889faebde1e9);
+        
+    
+            var marker_8ce20bd08c113b0329c2979b8d1b45ac = L.marker(
+                [30.04, 31.24],
+                {
+}
+            ).addTo(map_dd7758c8885541972a5a889faebde1e9);
+        
+    
+            var icon_7a1b98db400c73b36914409cef04e183 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "blue",
+  "iconColor": "white",
+  "icon": "home",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+            marker_8ce20bd08c113b0329c2979b8d1b45ac.bindTooltip(
+                `<div>
+                     You (Cairo)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                {
+                    const element = marker_8ce20bd08c113b0329c2979b8d1b45ac.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_8ce20bd08c113b0329c2979b8d1b45ac.setIcon(icon_7a1b98db400c73b36914409cef04e183);
+            
+    
+            var feature_group_52857e7562f1d5a80f4b8576207431af = L.featureGroup(
+                {
+}
+            );
+        
+    
+            var poly_line_0db68e9db47e6cc37d2a9e3fc18491a3 = L.polyline(
+                [[30.04, 31.24], [43.3, 5.37]],
+                {"bubblingMouseEvents": true, "color": "#257de0", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#257de0", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 1.0, "smoothFactor": 1.0, "stroke": true, "weight": 3.5}
+            ).addTo(feature_group_52857e7562f1d5a80f4b8576207431af);
+        
+    
+            poly_line_0db68e9db47e6cc37d2a9e3fc18491a3.bindTooltip(
+                `<div>
+                     Route to www.bbc.co.uk
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var poly_line_b99358f29160d932cd3858611713e733 = L.polyline(
+                [[43.3, 5.37], [51.51, -0.13]],
+                {"bubblingMouseEvents": true, "color": "#9a9a9a", "dashArray": "2 7", "dashOffset": null, "fill": false, "fillColor": "#9a9a9a", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.9, "smoothFactor": 1.0, "stroke": true, "weight": 2.5}
+            ).addTo(feature_group_52857e7562f1d5a80f4b8576207431af);
+        
+    
+            poly_line_b99358f29160d932cd3858611713e733.bindTooltip(
+                `<div>
+                     1 hidden hop (private, silent or impossible location) - real path unknown
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var poly_line_140d4b66c78384e8b00b2777ad7017e0 = L.polyline(
+                [[51.51, -0.13], [51.5, -0.12]],
+                {"bubblingMouseEvents": true, "color": "#257de0", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#257de0", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 1.0, "smoothFactor": 1.0, "stroke": true, "weight": 3.5}
+            ).addTo(feature_group_52857e7562f1d5a80f4b8576207431af);
+        
+    
+            poly_line_140d4b66c78384e8b00b2777ad7017e0.bindTooltip(
+                `<div>
+                     Route to www.bbc.co.uk
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var marker_71d9fcded76f935b204cf68e82103697 = L.marker(
+                [30.04, 31.24],
+                {
+}
+            ).addTo(feature_group_52857e7562f1d5a80f4b8576207431af);
+        
+    
+            var div_icon_d971288a9446bd6530decbffdbe6f642 = L.divIcon({
+  "html": "\u003cdiv style=\"background:#1f9d3a;color:#fff;border:2px solid #fff;border-radius:50%;width:28px;height:28px;line-height:24px;text-align:center;font:bold 10px sans-serif;box-shadow:0 0 0 2px #257de0,0 0 4px rgba(0,0,0,.45)\"\u003e3\u003c/div\u003e",
+  "iconSize": [28, 28],
+  "iconAnchor": [14, 14],
+  "className": "empty",
+});
+        
+    
+        var popup_e0d9943b5863768614a2c5f0f398275f = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_08d458e46ada0f1007e22dafd4195cac = $(`<div id="html_08d458e46ada0f1007e22dafd4195cac" style="width: 100.0%; height: 100.0%;"><b>Hop 3</b> &nbsp;41.33.0.1<br>Cairo, Egypt<br><small>AS8452 TE Data</small><br>RTT: 9.8 ms<br>Confidence: <b>high</b><br><small>Geo-IP: ip-api: Cairo; ipinfo: Cairo</small></div>`)[0];
+                popup_e0d9943b5863768614a2c5f0f398275f.setContent(html_08d458e46ada0f1007e22dafd4195cac);
+            
+        
+
+        marker_71d9fcded76f935b204cf68e82103697.bindPopup(popup_e0d9943b5863768614a2c5f0f398275f)
+        ;
+
+        
+    
+    
+            marker_71d9fcded76f935b204cf68e82103697.bindTooltip(
+                `<div>
+                     Hop 3 - Cairo - confidence high
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                {
+                    const element = marker_71d9fcded76f935b204cf68e82103697.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_71d9fcded76f935b204cf68e82103697.setIcon(div_icon_d971288a9446bd6530decbffdbe6f642);
+            
+    
+            var marker_0ead76080b8aadc3a5439f62dc04fb72 = L.marker(
+                [43.3, 5.37],
+                {
+}
+            ).addTo(feature_group_52857e7562f1d5a80f4b8576207431af);
+        
+    
+            var div_icon_6aca0823b4950627c5908720dea816bd = L.divIcon({
+  "html": "\u003cdiv style=\"background:#1f9d3a;color:#fff;border:2px solid #fff;border-radius:50%;width:28px;height:28px;line-height:24px;text-align:center;font:bold 10px sans-serif;box-shadow:0 0 0 2px #257de0,0 0 4px rgba(0,0,0,.45)\"\u003e4\u0026#8902;\u003c/div\u003e",
+  "iconSize": [28, 28],
+  "iconAnchor": [14, 14],
+  "className": "empty",
+});
+        
+    
+        var popup_a75f5bade8ed9ea00d815ae37ca28bbb = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_e38b26ff622643deb9a2d74e1bac3129 = $(`<div id="html_e38b26ff622643deb9a2d74e1bac3129" style="width: 100.0%; height: 100.0%;"><b>Hop 4</b> &nbsp;89.221.34.1<br>Marseille, FR<br><small>AS6762 Telecom Italia Sparkle</small><br>RTT: 44.0 ms<br><small><code>ae3.mrs20.sparkle.net</code></small><br>Confidence: <b>medium</b><br><small>Location from router name code <b>mrs</b></small><br><small>Geo-IP: ip-api: Rome; ipinfo: Rome</small><br><small>Unstable: other runs reached 89.221.34.9 (seen in 67% of runs)</small></div>`)[0];
+                popup_a75f5bade8ed9ea00d815ae37ca28bbb.setContent(html_e38b26ff622643deb9a2d74e1bac3129);
+            
+        
+
+        marker_0ead76080b8aadc3a5439f62dc04fb72.bindPopup(popup_a75f5bade8ed9ea00d815ae37ca28bbb)
+        ;
+
+        
+    
+    
+            marker_0ead76080b8aadc3a5439f62dc04fb72.bindTooltip(
+                `<div>
+                     Hop 4 - Marseille (from router name) - confidence medium
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                {
+                    const element = marker_0ead76080b8aadc3a5439f62dc04fb72.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_0ead76080b8aadc3a5439f62dc04fb72.setIcon(div_icon_6aca0823b4950627c5908720dea816bd);
+            
+    
+            var marker_e0ba0032baf38f6664b3cf84664b594d = L.marker(
+                [51.51, -0.13],
+                {
+}
+            ).addTo(feature_group_52857e7562f1d5a80f4b8576207431af);
+        
+    
+            var div_icon_1f977259950fa214a7d067b635848e20 = L.divIcon({
+  "html": "\u003cdiv style=\"background:#e08a00;color:#fff;border:2px solid #fff;border-radius:50%;width:28px;height:28px;line-height:24px;text-align:center;font:bold 10px sans-serif;box-shadow:0 0 0 2px #257de0,0 0 4px rgba(0,0,0,.45)\"\u003e6\u0026#8902;\u003c/div\u003e",
+  "iconSize": [28, 28],
+  "iconAnchor": [14, 14],
+  "className": "empty",
+});
+        
+    
+        var popup_40efced57cbba7cba3c4f9489f43f03e = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_74ba4e96dc370a2d724e084deb69e716 = $(`<div id="html_74ba4e96dc370a2d724e084deb69e716" style="width: 100.0%; height: 100.0%;"><b>Hop 6</b> &nbsp;80.81.192.10<br>London, GB<br><small>AS2914 NTT</small><br>RTT: 64.0 ms<br><small><code>be2.lon13.core.example.net</code></small><br>Confidence: <b>high</b><br><small>Location from router name code <b>lon</b></small><br><small>Geo-IP: ip-api: London; ipinfo: London</small></div>`)[0];
+                popup_40efced57cbba7cba3c4f9489f43f03e.setContent(html_74ba4e96dc370a2d724e084deb69e716);
+            
+        
+
+        marker_e0ba0032baf38f6664b3cf84664b594d.bindPopup(popup_40efced57cbba7cba3c4f9489f43f03e)
+        ;
+
+        
+    
+    
+            marker_e0ba0032baf38f6664b3cf84664b594d.bindTooltip(
+                `<div>
+                     Hop 6 - London (from router name) - confidence high
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                {
+                    const element = marker_e0ba0032baf38f6664b3cf84664b594d.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_e0ba0032baf38f6664b3cf84664b594d.setIcon(div_icon_1f977259950fa214a7d067b635848e20);
+            
+    
+            var marker_4ccfa82d2dea8e664ba02d04f5c1217d = L.marker(
+                [51.5, -0.12],
+                {
+}
+            ).addTo(feature_group_52857e7562f1d5a80f4b8576207431af);
+        
+    
+            var icon_476a2d26c9d66c9dcdc1629530c39a6f = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "black",
+  "iconColor": "white",
+  "icon": "flag",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_1267e33c5634418e04e118a16078b9d5 = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_5f22558aecfe4343f3a0e90708f5b174 = $(`<div id="html_5f22558aecfe4343f3a0e90708f5b174" style="width: 100.0%; height: 100.0%;"><b>DESTINATION: www.bbc.co.uk</b><br><b>Hop 7</b> &nbsp;212.58.224.1<br>London, United Kingdom<br><small>AS2818 BBC</small><br>RTT: 72.3 ms<br>Confidence: <b>high</b><br><small>Geo-IP: ip-api: London; ipinfo: London</small></div>`)[0];
+                popup_1267e33c5634418e04e118a16078b9d5.setContent(html_5f22558aecfe4343f3a0e90708f5b174);
+            
+        
+
+        marker_4ccfa82d2dea8e664ba02d04f5c1217d.bindPopup(popup_1267e33c5634418e04e118a16078b9d5)
+        ;
+
+        
+    
+    
+            marker_4ccfa82d2dea8e664ba02d04f5c1217d.bindTooltip(
+                `<div>
+                     www.bbc.co.uk (destination)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                {
+                    const element = marker_4ccfa82d2dea8e664ba02d04f5c1217d.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_4ccfa82d2dea8e664ba02d04f5c1217d.setIcon(icon_476a2d26c9d66c9dcdc1629530c39a6f);
+            
+    
+            var marker_64e20803c3607f567d36df403bc6828f = L.marker(
+                [49.28, -123.12],
+                {
+}
+            ).addTo(feature_group_52857e7562f1d5a80f4b8576207431af);
+        
+    
+            var div_icon_3d1a2f689d60dfd532b45028533e6e3c = L.divIcon({
+  "html": "\u003cdiv style=\"background:#bdbdbd;color:#fff;border:2px dashed #555;border-radius:50%;width:28px;height:28px;line-height:24px;text-align:center;font:bold 10px sans-serif;box-shadow:0 0 4px rgba(0,0,0,.45)\"\u003e!5\u003c/div\u003e",
+  "iconSize": [28, 28],
+  "iconAnchor": [14, 14],
+  "className": "empty",
+});
+        
+    
+        var popup_7f030efa7b3cfc2a0969e6eddab38a4e = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_b35e9c8927341de2f4ee5f2c27d84c9a = $(`<div id="html_b35e9c8927341de2f4ee5f2c27d84c9a" style="width: 100.0%; height: 100.0%;"><b>Hop 5</b> &nbsp;9.9.9.9<br>Vancouver, Canada<br><small>AS174 Cogent</small><br>RTT: 61.0 ms<br>Confidence: <b>low</b><br><small>Geo-IP: ip-api: Vancouver; ipinfo: Vancouver</small><br><span style='color:#d33a2c'><b>&#9888; Impossible location</b></span><br><small>10,836 km away, but an RTT of 61 ms allows at most 6,400 km at the speed of light in fibre.</small></div>`)[0];
+                popup_7f030efa7b3cfc2a0969e6eddab38a4e.setContent(html_b35e9c8927341de2f4ee5f2c27d84c9a);
+            
+        
+
+        marker_64e20803c3607f567d36df403bc6828f.bindPopup(popup_7f030efa7b3cfc2a0969e6eddab38a4e)
+        ;
+
+        
+    
+    
+            marker_64e20803c3607f567d36df403bc6828f.bindTooltip(
+                `<div>
+                     Hop 5: Geo-IP says Vancouver, but that's impossible for 61 ms
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                {
+                    const element = marker_64e20803c3607f567d36df403bc6828f.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_64e20803c3607f567d36df403bc6828f.setIcon(div_icon_3d1a2f689d60dfd532b45028533e6e3c);
+            
+    
+            feature_group_52857e7562f1d5a80f4b8576207431af.addTo(map_dd7758c8885541972a5a889faebde1e9);
+        
+    
+            var feature_group_35b39c9dd7cd3d942cacdf066c87801e = L.featureGroup(
+                {
+}
+            );
+        
+    
+            var poly_line_46529e76a3dbb2fd0e0da9d954ce8250 = L.polyline(
+                [[30.04, 31.24], [43.3, 5.37]],
+                {"bubblingMouseEvents": true, "color": "#9a9a9a", "dashArray": "2 7", "dashOffset": null, "fill": false, "fillColor": "#9a9a9a", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.9, "smoothFactor": 1.0, "stroke": true, "weight": 2.5}
+            ).addTo(feature_group_35b39c9dd7cd3d942cacdf066c87801e);
+        
+    
+            poly_line_46529e76a3dbb2fd0e0da9d954ce8250.bindTooltip(
+                `<div>
+                     2 hidden hops (private, silent or impossible location) - real path unknown
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var poly_line_86cd6abda95e2c87e74fe48b58bfe74a = L.polyline(
+                [[43.3, 5.37], [1.35, 103.82]],
+                {"bubblingMouseEvents": true, "color": "#f47230", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#f47230", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 1.0, "smoothFactor": 1.0, "stroke": true, "weight": 3.5}
+            ).addTo(feature_group_35b39c9dd7cd3d942cacdf066c87801e);
+        
+    
+            poly_line_86cd6abda95e2c87e74fe48b58bfe74a.bindTooltip(
+                `<div>
+                     Route to www.u-tokyo.ac.jp
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var poly_line_d420bf9ac58bbcf43009422a1b5b218e = L.polyline(
+                [[1.35, 103.82], [35.68, 139.69]],
+                {"bubblingMouseEvents": true, "color": "#f47230", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#f47230", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 1.0, "smoothFactor": 1.0, "stroke": true, "weight": 3.5}
+            ).addTo(feature_group_35b39c9dd7cd3d942cacdf066c87801e);
+        
+    
+            poly_line_d420bf9ac58bbcf43009422a1b5b218e.bindTooltip(
+                `<div>
+                     Route to www.u-tokyo.ac.jp
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var poly_line_c40766688f915922507746b049fd59ff = L.polyline(
+                [[35.68, 139.69], [35.71, 139.76]],
+                {"bubblingMouseEvents": true, "color": "#f47230", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#f47230", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 1.0, "smoothFactor": 1.0, "stroke": true, "weight": 3.5}
+            ).addTo(feature_group_35b39c9dd7cd3d942cacdf066c87801e);
+        
+    
+            poly_line_c40766688f915922507746b049fd59ff.bindTooltip(
+                `<div>
+                     Route to www.u-tokyo.ac.jp
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var marker_84ee6d0d06cb3528eed09e20a8546dfd = L.marker(
+                [30.04, 31.24],
+                {
+}
+            ).addTo(feature_group_35b39c9dd7cd3d942cacdf066c87801e);
+        
+    
+            var div_icon_15a96f973048a2b1ff47418f35a548cc = L.divIcon({
+  "html": "\u003cdiv style=\"background:#1f9d3a;color:#fff;border:2px solid #fff;border-radius:50%;width:28px;height:28px;line-height:24px;text-align:center;font:bold 10px sans-serif;box-shadow:0 0 0 2px #f47230,0 0 4px rgba(0,0,0,.45)\"\u003e2\u003c/div\u003e",
+  "iconSize": [28, 28],
+  "iconAnchor": [14, 14],
+  "className": "empty",
+});
+        
+    
+        var popup_6b98d48cbee3caf28f4b89cfcb4af7f8 = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_7c942576f4bcf1027c751789444a09a5 = $(`<div id="html_7c942576f4bcf1027c751789444a09a5" style="width: 100.0%; height: 100.0%;"><b>Hop 2</b> &nbsp;41.33.0.1<br>Cairo, Egypt<br><small>AS8452 TE Data</small><br>RTT: 10.1 ms<br>Confidence: <b>high</b><br><small>Geo-IP: ip-api: Cairo; ipinfo: Cairo</small></div>`)[0];
+                popup_6b98d48cbee3caf28f4b89cfcb4af7f8.setContent(html_7c942576f4bcf1027c751789444a09a5);
+            
+        
+
+        marker_84ee6d0d06cb3528eed09e20a8546dfd.bindPopup(popup_6b98d48cbee3caf28f4b89cfcb4af7f8)
+        ;
+
+        
+    
+    
+            marker_84ee6d0d06cb3528eed09e20a8546dfd.bindTooltip(
+                `<div>
+                     Hop 2 - Cairo - confidence high
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                {
+                    const element = marker_84ee6d0d06cb3528eed09e20a8546dfd.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_84ee6d0d06cb3528eed09e20a8546dfd.setIcon(div_icon_15a96f973048a2b1ff47418f35a548cc);
+            
+    
+            var marker_ddcfc675fd0d2c71c66c50e4d697944f = L.marker(
+                [43.3, 5.37],
+                {
+}
+            ).addTo(feature_group_35b39c9dd7cd3d942cacdf066c87801e);
+        
+    
+            var div_icon_7494e8b20a0a53d70b12334561be3a78 = L.divIcon({
+  "html": "\u003cdiv style=\"background:#1f9d3a;color:#fff;border:2px solid #fff;border-radius:50%;width:28px;height:28px;line-height:24px;text-align:center;font:bold 10px sans-serif;box-shadow:0 0 0 2px #f47230,0 0 4px rgba(0,0,0,.45)\"\u003e5\u0026#8902;\u003c/div\u003e",
+  "iconSize": [28, 28],
+  "iconAnchor": [14, 14],
+  "className": "empty",
+});
+        
+    
+        var popup_2a0b69820b091b483b4d3140644af6d5 = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_d9d4787d7e8c2ae8c39c00f74ec115e2 = $(`<div id="html_d9d4787d7e8c2ae8c39c00f74ec115e2" style="width: 100.0%; height: 100.0%;"><b>Hop 5</b> &nbsp;129.250.0.1<br>Marseille, FR<br><small>AS2914 NTT</small><br>RTT: 48.0 ms<br><small><code>ae-2.r20.mrs01.example.net</code></small><br>Confidence: <b>high</b><br><small>Location from router name code <b>mrs</b></small><br><small>Geo-IP: ip-api: Marseille; ipinfo: Marseille</small></div>`)[0];
+                popup_2a0b69820b091b483b4d3140644af6d5.setContent(html_d9d4787d7e8c2ae8c39c00f74ec115e2);
+            
+        
+
+        marker_ddcfc675fd0d2c71c66c50e4d697944f.bindPopup(popup_2a0b69820b091b483b4d3140644af6d5)
+        ;
+
+        
+    
+    
+            marker_ddcfc675fd0d2c71c66c50e4d697944f.bindTooltip(
+                `<div>
+                     Hop 5 - Marseille (from router name) - confidence high
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                {
+                    const element = marker_ddcfc675fd0d2c71c66c50e4d697944f.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_ddcfc675fd0d2c71c66c50e4d697944f.setIcon(div_icon_7494e8b20a0a53d70b12334561be3a78);
+            
+    
+            var marker_29da8b02f41c445bbef151fe9de7111f = L.marker(
+                [1.35, 103.82],
+                {
+}
+            ).addTo(feature_group_35b39c9dd7cd3d942cacdf066c87801e);
+        
+    
+            var div_icon_e879fea10d6da34fafe12002f4450828 = L.divIcon({
+  "html": "\u003cdiv style=\"background:#e08a00;color:#fff;border:2px solid #fff;border-radius:50%;width:28px;height:28px;line-height:24px;text-align:center;font:bold 10px sans-serif;box-shadow:0 0 0 2px #f47230,0 0 4px rgba(0,0,0,.45)\"\u003e6\u003c/div\u003e",
+  "iconSize": [28, 28],
+  "iconAnchor": [14, 14],
+  "className": "empty",
+});
+        
+    
+        var popup_40f0b20c75699a78fdad4d9dcdcc3193 = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_2f032d959242d5e44a8407a64b337a02 = $(`<div id="html_2f032d959242d5e44a8407a64b337a02" style="width: 100.0%; height: 100.0%;"><b>Hop 6</b> &nbsp;129.250.2.1<br>Singapore, Singapore<br><small>AS2914 NTT</small><br>RTT: 122.0 ms<br><small><code>ae-4.r21.sngpsi07.sg.example.net</code></small><br>Confidence: <b>high</b><br><small>Geo-IP: ip-api: Singapore; ipinfo: Singapore</small></div>`)[0];
+                popup_40f0b20c75699a78fdad4d9dcdcc3193.setContent(html_2f032d959242d5e44a8407a64b337a02);
+            
+        
+
+        marker_29da8b02f41c445bbef151fe9de7111f.bindPopup(popup_40f0b20c75699a78fdad4d9dcdcc3193)
+        ;
+
+        
+    
+    
+            marker_29da8b02f41c445bbef151fe9de7111f.bindTooltip(
+                `<div>
+                     Hop 6 - Singapore - confidence high
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                {
+                    const element = marker_29da8b02f41c445bbef151fe9de7111f.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_29da8b02f41c445bbef151fe9de7111f.setIcon(div_icon_e879fea10d6da34fafe12002f4450828);
+            
+    
+            var marker_c409c8a875b63397b958deb2b180e8ea = L.marker(
+                [35.68, 139.69],
+                {
+}
+            ).addTo(feature_group_35b39c9dd7cd3d942cacdf066c87801e);
+        
+    
+            var div_icon_59e6198591563475b6008823784549ce = L.divIcon({
+  "html": "\u003cdiv style=\"background:#d33a2c;color:#fff;border:2px solid #fff;border-radius:50%;width:28px;height:28px;line-height:24px;text-align:center;font:bold 10px sans-serif;box-shadow:0 0 0 2px #f47230,0 0 4px rgba(0,0,0,.45)\"\u003e7\u003c/div\u003e",
+  "iconSize": [28, 28],
+  "iconAnchor": [14, 14],
+  "className": "empty",
+});
+        
+    
+        var popup_822bb888d393d7570b2f691bc8ffb347 = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_3db41a7ad7207f6e503c21fcc5b8a4b0 = $(`<div id="html_3db41a7ad7207f6e503c21fcc5b8a4b0" style="width: 100.0%; height: 100.0%;"><b>Hop 7</b> &nbsp;129.250.3.1<br>Tokyo, Japan<br><small>AS2914 NTT</small><br>RTT: 171.0 ms<br><small><code>ae-1.r22.tokyjp05.jp.example.net</code></small><br>Confidence: <b>high</b><br><small>Geo-IP: ip-api: Tokyo; ipinfo: Tokyo</small></div>`)[0];
+                popup_822bb888d393d7570b2f691bc8ffb347.setContent(html_3db41a7ad7207f6e503c21fcc5b8a4b0);
+            
+        
+
+        marker_c409c8a875b63397b958deb2b180e8ea.bindPopup(popup_822bb888d393d7570b2f691bc8ffb347)
+        ;
+
+        
+    
+    
+            marker_c409c8a875b63397b958deb2b180e8ea.bindTooltip(
+                `<div>
+                     Hop 7 - Tokyo - confidence high
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                {
+                    const element = marker_c409c8a875b63397b958deb2b180e8ea.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_c409c8a875b63397b958deb2b180e8ea.setIcon(div_icon_59e6198591563475b6008823784549ce);
+            
+    
+            var marker_efc41980c25ff7ee4933b3277da10804 = L.marker(
+                [35.71, 139.76],
+                {
+}
+            ).addTo(feature_group_35b39c9dd7cd3d942cacdf066c87801e);
+        
+    
+            var icon_36360e3bd0e6b5ec344d8095a17db249 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "black",
+  "iconColor": "white",
+  "icon": "flag",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_56b81bc5a7a029268f88e5b1ea39afeb = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_22563839ef9256dbba1ebe26aa4bd65f = $(`<div id="html_22563839ef9256dbba1ebe26aa4bd65f" style="width: 100.0%; height: 100.0%;"><b>DESTINATION: www.u-tokyo.ac.jp</b><br><b>Hop 8</b> &nbsp;133.11.0.1<br>Tokyo, Japan<br><small>AS2501 University of Tokyo</small><br>RTT: 173.0 ms<br>Confidence: <b>high</b><br><small>Geo-IP: ip-api: Tokyo; ipinfo: Tokyo</small></div>`)[0];
+                popup_56b81bc5a7a029268f88e5b1ea39afeb.setContent(html_22563839ef9256dbba1ebe26aa4bd65f);
+            
+        
+
+        marker_efc41980c25ff7ee4933b3277da10804.bindPopup(popup_56b81bc5a7a029268f88e5b1ea39afeb)
+        ;
+
+        
+    
+    
+            marker_efc41980c25ff7ee4933b3277da10804.bindTooltip(
+                `<div>
+                     www.u-tokyo.ac.jp (destination)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                {
+                    const element = marker_efc41980c25ff7ee4933b3277da10804.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_efc41980c25ff7ee4933b3277da10804.setIcon(icon_36360e3bd0e6b5ec344d8095a17db249);
+            
+    
+            feature_group_35b39c9dd7cd3d942cacdf066c87801e.addTo(map_dd7758c8885541972a5a889faebde1e9);
+        
+    
+            map_dd7758c8885541972a5a889faebde1e9.fitBounds(
+                [[30.04, 31.24], [30.04, 31.24], [43.3, 5.37], [51.51, -0.13], [51.5, -0.12], [30.04, 31.24], [43.3, 5.37], [1.35, 103.82], [35.68, 139.69], [35.71, 139.76]],
+                {"padding": [30, 30]}
+            );
+        
+    
+            var layer_control_d1de4d6da18e00ccfe05681828bd538a_layers = {
+                base_layers : {
+                    "Street map" : tile_layer_ef70099c138f3c9ab92444f0358720a1,
+                    "Light grey (best with cables)" : tile_layer_aa6adb6acd354ab65a91a69c20eed7ac,
+                    "Satellite" : tile_layer_a374843aa816d39486bf3a46985b9c0c,
+                },
+                overlays :  {
+                    "Submarine cables" : geo_json_72dc3c082002e9f4bc8c39e130a382ea,
+                    "Route to www.bbc.co.uk" : feature_group_52857e7562f1d5a80f4b8576207431af,
+                    "Route to www.u-tokyo.ac.jp" : feature_group_35b39c9dd7cd3d942cacdf066c87801e,
+                },
+            };
+            let layer_control_d1de4d6da18e00ccfe05681828bd538a = L.control.layers(
+                layer_control_d1de4d6da18e00ccfe05681828bd538a_layers.base_layers,
+                layer_control_d1de4d6da18e00ccfe05681828bd538a_layers.overlays,
+                {
+  "position": "topright",
+  "collapsed": false,
+  "autoZIndex": true,
+}
+            ).addTo(map_dd7758c8885541972a5a889faebde1e9);
+
+        
+</script>
+</html>
